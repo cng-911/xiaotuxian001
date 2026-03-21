@@ -6,9 +6,11 @@ import {RouterLink} from 'vue-router'
 <template>
   <RouterView />
   <RouterLink to="/login">登录</RouterLink>
+  
 </template>
 
-<style scoped>
+<style scoped lang="scss">
+
 header {
   line-height: 1.5;
   max-height: 100vh;
