@@ -1,10 +1,11 @@
 <script setup>
-
-
+import { RouterView } from 'vue-router'
+import {RouterLink} from 'vue-router'
 </script>
 
 <template>
- <el-button type="primary">Primary</el-button>
+  <RouterView />
+  <RouterLink to="/login">登录</RouterLink>
 </template>
 
 <style scoped>
