@@ -1,5 +1,7 @@
 //axios基础封装
 import axios from 'axios'
+import { ElMessage } from 'element-plus'
+import 'element-plus/theme-chalk/el-message.css'
 
 const httpInstance =axios.create({
     baseURL:'http://pcapi-xiaotuxian-front-devtest.itheima.net',
@@ -22,7 +24,9 @@ httpInstance.interceptors.response.use(function (response) {
     // 对响应数据做点什么
     return response;
   }, function (error) {
-    // 对响应错误做点什么
+  // 对响应错误做点什么
+  console.log(error)
+  ElMessage.error(error.response.data.msg)
     return Promise.reject(error);
   });
 
