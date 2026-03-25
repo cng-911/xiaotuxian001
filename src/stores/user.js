@@ -10,8 +10,11 @@ export const useUserStore = defineStore('useUserStore', () => {
     const res = await LoginAPI({ account, password })
     userInfo.value = res.data.result
   }
+  const clearUserStore = () => {
+       userInfo.value={}
+    }
   // 把数据和方法return出去
-  return { userInfo, getUserInfo }
+  return { userInfo, getUserInfo,clearUserStore }
 }, {
   persist: true,
 })

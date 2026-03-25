@@ -46,19 +46,14 @@ const rules = reactive({
 
 const doLogin = () => {
   ruleFormRef.value.validate(async (valid) => {
-    // reactive 对象不需要 .value
     const { account, password } = form
-    // valid 是一个布尔值，表示是否通过校验
     if (valid) {
-      // 校验通过
-     userstore.getUserInfo({ account, password })
-
-      // 这里可以执行登录逻辑
-      ElMessage.success('登录成功')
-      router.replace('/')
-
-    } else {
-      // 校验不通过
+        // 使用 try-catch 包裹异步请求
+        await userstore.getUserInfo({ account, password })
+        console.log('登录成功，用户信息：', userstore.userInfo.value)
+        ElMessage.success('登录成功')
+        router.replace('/')
+      } else {
       ElMessage.warning('请按照提示完成填写')
     }
   })

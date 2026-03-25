@@ -1,4 +1,13 @@
 <script setup>
+import { useUserStore } from '@/stores/user';
+import { useRouter } from 'vue-router';
+
+const userStore = useUserStore()
+const router=useRouter()
+const confirm = () => {
+    userStore.clearUserStore()
+    router.push('/login')
+  }
 
 </script>
 
@@ -6,10 +15,10 @@
   <nav class="app-topnav">
     <div class="container">
       <ul>
-        <template v-if="false">
+        <template v-if="userStore.userInfo.token">
           <li><a href="javascript:;"><i class="iconfont icon-user"></i>周杰伦</a></li>
           <li>
-            <el-popconfirm title="确认退出吗?" confirm-button-text="确认" cancel-button-text="取消">
+            <el-popconfirm @confirm="confirm" title="确认退出吗?" confirm-button-text="确认" cancel-button-text="取消">
               <template #reference>
                 <a href="javascript:;">退出登录</a>
               </template>
@@ -20,7 +29,7 @@
         </template>
         <template v-else>
           <li><RouterLink to="login">请先登录</RouterLink></li>
-          <li><a href="javascript:;" @click="$router.push('/login')">帮助中心</a></li>
+          <li><a href="javascript:;" @click="router.push('/login')">帮助中心</a></li>
           <li><a href="javascript:;">关于我们</a></li>
         </template>
       </ul>

@@ -2,7 +2,7 @@
 
 import { RouterLink } from 'vue-router';
 import { useCategoryStore } from '@/stores/category';
-
+import  HearderCart from '@/views/Layout/components/HearderCart.vue'
 const usecategory=useCategoryStore()
 </script>
 
@@ -20,10 +20,7 @@ const usecategory=useCategoryStore()
         <input type="search" placeholder="搜一搜" class="search">
     </div>
 
-   <div class="gouwuche">
-    <a href=""><i class="iconfont icon-gouwuchekong"></i></a>
-    <span class="em">0</span>
-    </div>
+    <HearderCart></HearderCart>
 
   </div>
     </div>
@@ -112,40 +109,6 @@ const usecategory=useCategoryStore()
             border: 2px solid #fa24de;
         }
     }
-
-}
-   .gouwuche{
-    position: relative;
-    width: 48px;
-    height: 32px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    a{
-       display: block;
-       width: 22px;
-       height: 22px;
-       i{
-        width: 22px;
-        height: 22px;
-       }
-    }
-    .em{
-        display: inline-block;
-        position: absolute;
-        right: 0;
-        top: 0;
-        width: 20px;
-        height: 15px;
-        background-color: #ee8a39;
-        border-radius: 50%;
-        font-size: 10px;
-        text-align: center;
-        line-height: 15px;
-        color: azure;
-
-      }
-
-   }
+  }
 }
 </style>

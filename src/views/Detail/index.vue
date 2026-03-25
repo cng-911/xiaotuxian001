@@ -2,16 +2,31 @@
 import {getDetail} from '@/apis/detail'
 import {ref,onMounted} from 'vue'
 import { useRoute } from 'vue-router'
+import { useCartStore } from '@/stores/cartStore'
 
+const cartStore=useCartStore()
 const route=useRoute()
 const goods=ref({})
 const getGoods=async()=>{
    const res=await getDetail(route.params.id)
-   goods.value=res.data.result
+  goods.value = res.data.result
+    console.log(goods.value.id,goods.value.name,goods.value.price,goods.value.details.pictures[1])
 }
 onMounted(()=>{
   getGoods()
 })
+const count=ref(1)
+
+const addCart = () => {
+  cartStore.addCart({
+    id: goods.value.id,
+    name: goods.value.name,
+    price: goods.value.price,
+    img: goods.value.details.pictures[1],
+    selected:true,
+    count: count.value
+  })
+}
 
 </script>
 
@@ -62,7 +77,7 @@ onMounted(()=>{
 
               <!-- 按钮组件 -->
               <div>
-                <el-button size="large" class="btn">
+                <el-button size="large" class="btn" @click="addCart">
                   加入购物车
                 </el-button>
               </div>
